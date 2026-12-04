@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -11,23 +12,16 @@
 
 <body class="min-h-screen bg-[#080e1a] text-white">
 
-<div class="max-w-6xl mx-auto px-6 py-8">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
 
     {{-- Header --}}
-    <div class="mb-8">
+    <div class="mb-6">
 
-        <a
-            href="/demage-list?category={{ urlencode($category) }}"
-            class="text-sm text-[#8892a4] hover:text-[#22d3ee]"
-        >
-            ← Back
-        </a>
-
-        <h1 class="text-2xl font-bold text-[#f0f4ff] mt-4">
+        <h1 class="text-xl font-bold text-[#f0f4ff] mt-3">
             Repair Summary
         </h1>
 
-        <p class="text-sm text-[#8892a4] mt-1">
+        <p class="text-xs text-[#8892a4] mt-1">
             Review details before requesting a fixed price
         </p>
 
@@ -35,16 +29,16 @@
 
 
     {{-- Damage Info --}}
-    <div class="p-5 mb-4 rounded-2xl
+    <div class="p-4 mb-3 rounded-xl
                 bg-[#0f1729]
                 border border-[#1a2744]">
 
-        <div class="flex items-start gap-4 mb-4">
+        <div class="flex items-start gap-3 mb-3">
 
             {{-- Damage Icon --}}
-            <div class="w-12 h-12 rounded-2xl
+            <div class="w-10 h-10 rounded-xl
                         flex items-center justify-center
-                        text-xl shrink-0
+                        text-lg shrink-0
                         bg-[#22d3ee]/10">
 
                 @if($damage['id'] == 1 || $damage['id'] == 2)
@@ -64,13 +58,13 @@
             </div>
 
 
-            <div>
+            <div class="min-w-0">
 
                 {{-- Category --}}
-                <div class="mb-2">
+                <div class="mb-1.5">
 
-                    <span class="px-2 py-1 rounded-lg
-                                 text-xs font-medium
+                    <span class="px-2 py-1 rounded-md
+                                 text-[10px] font-medium
                                  bg-green-500/10
                                  text-green-400">
 
@@ -82,7 +76,7 @@
 
 
                 {{-- Damage Name --}}
-                <h2 class="text-xl font-bold text-[#f0f4ff]">
+                <h2 class="text-base font-bold text-[#f0f4ff]">
 
                     {{ $damage['name'] }}
 
@@ -94,7 +88,7 @@
 
 
         {{-- Description --}}
-        <p class="text-sm text-[#8892a4] leading-relaxed">
+        <p class="text-xs text-[#8892a4] leading-relaxed">
 
             {{ $damage['description'] }}
 
@@ -103,33 +97,29 @@
     </div>
 
 
-
     {{-- Repair Details --}}
-    <div class="p-5 mb-4 rounded-2xl
+    <div class="p-4 mb-3 rounded-xl
                 bg-[#0f1729]
                 border border-[#1a2744]">
 
-        <h3 class="text-sm font-semibold text-[#f0f4ff] mb-4">
-
+        <h3 class="text-xs font-semibold text-[#f0f4ff] mb-2">
             Repair Details
-
         </h3>
 
 
         <div class="flex flex-col divide-y divide-[#1a2744]">
 
             {{-- Brand --}}
-            <div class="flex justify-between items-center py-3">
+            <div class="flex justify-between items-center py-2.5 gap-3">
 
                 <div class="flex items-center gap-2
-                            text-sm text-[#8892a4]">
+                            text-xs text-[#8892a4]">
 
-                    📱
-                    Brand
+                    📱 Brand
 
                 </div>
 
-                <span class="text-sm font-semibold text-[#f0f4ff]">
+                <span class="text-xs font-semibold text-[#f0f4ff] text-right">
 
                     {{ $brand }}
 
@@ -139,17 +129,16 @@
 
 
             {{-- Model --}}
-            <div class="flex justify-between items-center py-3">
+            <div class="flex justify-between items-center py-2.5 gap-3">
 
                 <div class="flex items-center gap-2
-                            text-sm text-[#8892a4]">
+                            text-xs text-[#8892a4]">
 
-                    📱
-                    Phone Model
+                    📱 Phone Model
 
                 </div>
 
-                <span class="text-sm font-semibold text-[#f0f4ff]">
+                <span class="text-xs font-semibold text-[#f0f4ff] text-right">
 
                     {{ $model }}
 
@@ -159,17 +148,16 @@
 
 
             {{-- Damage --}}
-            <div class="flex justify-between items-center py-3">
+            <div class="flex justify-between items-center py-2.5 gap-3">
 
                 <div class="flex items-center gap-2
-                            text-sm text-[#8892a4]">
+                            text-xs text-[#8892a4]">
 
-                    🔧
-                    Damage Type
+                    🔧 Damage Type
 
                 </div>
 
-                <span class="text-sm font-semibold text-[#f0f4ff]">
+                <span class="text-xs font-semibold text-[#f0f4ff] text-right">
 
                     {{ $damage['name'] }}
 
@@ -179,17 +167,16 @@
 
 
             {{-- Duration --}}
-            <div class="flex justify-between items-center py-3">
+            <div class="flex justify-between items-center py-2.5 gap-3">
 
                 <div class="flex items-center gap-2
-                            text-sm text-[#8892a4]">
+                            text-xs text-[#8892a4]">
 
-                    ⏱
-                    Est. Duration
+                    ⏱ Est. Duration
 
                 </div>
 
-                <span class="text-sm font-semibold text-[#f0f4ff]">
+                <span class="text-xs font-semibold text-[#f0f4ff] text-right">
 
                     {{ $damage['days'] == 1
                         ? 'Same day'
@@ -205,10 +192,9 @@
     </div>
 
 
-
     {{-- Estimated Price --}}
     <div
-        class="rounded-2xl p-5 mb-5"
+        class="rounded-xl p-4 mb-4"
         style="
             background: linear-gradient(
                 135deg,
@@ -220,7 +206,7 @@
         "
     >
 
-        <p class="text-xs font-semibold
+        <p class="text-[10px] font-semibold
                   text-[#22d3ee]
                   uppercase tracking-wider mb-2">
 
@@ -229,16 +215,14 @@
         </p>
 
 
-        <p class="text-3xl font-bold
+        <p class="text-xl sm:text-2xl font-bold
                   text-[#22d3ee]
                   font-mono">
 
             Rp{{ number_format($damage['price_min'], 0, ',', '.') }}
 
-            <span class="text-xl text-[#0891b2] mx-2">
-
+            <span class="text-base text-[#0891b2] mx-1">
                 –
-
             </span>
 
             Rp{{ number_format($damage['price_max'], 0, ',', '.') }}
@@ -246,15 +230,13 @@
         </p>
 
 
-        <div class="flex items-start gap-2 mt-3">
+        <div class="flex items-start gap-2 mt-2.5">
 
-            <span class="text-[#8892a4] shrink-0">
-
+            <span class="text-[#8892a4] text-xs shrink-0">
                 ⚠
-
             </span>
 
-            <p class="text-xs text-[#8892a4] leading-relaxed">
+            <p class="text-[10px] text-[#8892a4] leading-relaxed">
 
                 This is an estimate. Our technician will inspect your
                 device and provide a definitive fixed price, which may
@@ -267,15 +249,14 @@
     </div>
 
 
-
     {{-- Description --}}
     <form action="/repair-request" method="POST">
 
         @csrf
 
-        <div class="mb-6">
+        <div class="mb-4">
 
-            <label class="block text-sm font-medium
+            <label class="block text-xs font-medium
                           text-[#f0f4ff] mb-2">
 
                 Describe the issue (optional)
@@ -285,12 +266,12 @@
 
             <textarea
                 name="description"
-                rows="4"
+                rows="3"
                 placeholder="E.g. Screen cracked after dropping phone. Touch still partially works on the top half."
-                class="w-full px-4 py-3 rounded-xl
+                class="w-full px-3 py-2.5 rounded-xl
                        bg-[#0f1729]
                        border border-[#1a2744]
-                       text-white
+                       text-sm text-white
                        placeholder-[#4a5568]
                        focus:outline-none
                        focus:border-[#22d3ee]
@@ -301,27 +282,30 @@
 
 
         {{-- Submit --}}
-        <button
-            type="submit"
-            class="w-full flex items-center justify-center
-                   gap-2 px-6 py-3 rounded-xl
-                   bg-[#22d3ee]
-                   text-[#080e1a]
-                   font-semibold
-                   hover:bg-[#67e8f9]
-                   transition"
-        >
+        <div class="flex justify-end">
 
-            🔧
-            Request Fixed Price
+            <button
+                type="submit"
+                class="flex items-center justify-center
+                       gap-2 px-4 py-2 rounded-lg
+                       bg-[#22d3ee]
+                       text-[#080e1a]
+                       text-xs font-semibold
+                       hover:bg-[#67e8f9]
+                       transition"
+            >
 
-        </button>
+                🔧 Request Fixed Price →
+
+            </button>
+
+        </div>
 
     </form>
 
 
-    <p class="text-xs text-[#4a5568]
-              text-center mt-4">
+    <p class="text-[10px] text-[#4a5568]
+              text-center mt-3 leading-relaxed">
 
         By submitting, you agree to our service terms.
         No payment is collected until you accept the fixed price.

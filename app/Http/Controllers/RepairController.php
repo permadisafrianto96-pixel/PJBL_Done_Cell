@@ -1,9 +1,6 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
-
 use App\Models\RepairRequest;
 use App\Models\Damage;
 use App\Models\Brand;
@@ -287,38 +284,30 @@ class RepairController extends Controller
 
     public function repairRequest(Request $request)
     {
+        if (!session('user.id')) {
+            return redirect('/login');
+        }
+
         $request->validate([
             'description' => 'nullable|string',
         ]);
 
-        // Buat Request ID yang unik
         do {
             $requestId = 'REQ-' . date('YmdHis') . rand(10, 99);
         } while (RepairRequest::where('request_id', $requestId)->exists());
 
         $repairRequest = RepairRequest::create([
             'request_id' => $requestId,
-
             'user_id' => session('user.id'),
-
             'customer_name' => session('user.name', 'Customer'),
-
             'phone' => session('user.phone'),
-
             'brand' => session('brand', 'Xiaomi'),
-
             'model' => session('model', 'Redmi Note 13'),
-
             'category' => session('category', 'Light Damage'),
-
             'damage_name' => session('damageName', ''),
-
             'estimated_price_min' => session('estimatedPriceMin', 0),
-
             'estimated_price_max' => session('estimatedPriceMax', 0),
-
             'description' => $request->description,
-
             'status' => 'waiting_fixed_price',
         ]);
 
@@ -335,7 +324,15 @@ class RepairController extends Controller
 
     public function fixedPrice()
     {
-        $request = RepairRequest::latest()->first();
+        $userId = session('user.id');
+
+        if (!$userId) {
+            return redirect('/login');
+        }
+
+        $request = RepairRequest::where('user_id', $userId)
+            ->latest()
+            ->first();
 
         if (!$request) {
             return redirect('/select-brand');
@@ -354,7 +351,15 @@ class RepairController extends Controller
 
     public function notifications()
     {
-        $request = RepairRequest::latest()->first();
+        $userId = session('user.id');
+
+        if (!$userId) {
+            return redirect('/login');
+        }
+
+        $request = RepairRequest::where('user_id', $userId)
+            ->latest()
+            ->first();
 
         return view('notifikasi', compact('request'));
     }
@@ -365,14 +370,26 @@ class RepairController extends Controller
 
     public function bankTransfer(Request $request)
     {
+        $userId = session('user.id');
+
+        if (!$userId) {
+            return redirect('/login');
+        }
+
         $request->validate([
             'proof_file' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-        $repairRequest = RepairRequest::latest()->first();
+        $repairRequest = RepairRequest::where('user_id', $userId)
+            ->latest()
+            ->first();
 
         if (!$repairRequest) {
             return redirect('/select-brand');
+        }
+
+        if ($repairRequest->fixed_price === null) {
+            return redirect('/waiting-fixed-price');
         }
 
         $filePath = $request->file('proof_file')->store(
@@ -384,7 +401,6 @@ class RepairController extends Controller
             'payment_method' => 'bank_transfer',
             'proof_file' => $filePath,
             'transfer_amount' => $repairRequest->fixed_price,
-            'status' => 'waiting_payment_verification',
         ]);
 
         session([

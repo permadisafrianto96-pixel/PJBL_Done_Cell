@@ -12,24 +12,18 @@
 
 <body class="min-h-screen bg-[#080e1a] text-white">
 
-<div class="max-w-6xl mx-auto px-6 py-8">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
 
     {{-- Header --}}
-    <div class="mb-8">
+    <div class="mb-6">
 
-        <a href="/select-category"
-           class="inline-flex items-center gap-2 text-sm text-[#8892a4]
-                  hover:text-[#22d3ee] transition">
+        
 
-            ← Back
-
-        </a>
-
-        <h1 class="text-2xl font-bold text-[#f0f4ff] mt-4">
+        <h1 class="text-xl font-bold text-[#f0f4ff] mt-3">
             Select Damage
         </h1>
 
-        <p class="text-sm text-[#8892a4] mt-1">
+        <p class="text-xs text-[#8892a4] mt-1">
             Step 4 of 4 — Choose the specific issue
         </p>
 
@@ -37,7 +31,7 @@
 
 
     {{-- Progress --}}
-    <div class="flex gap-2 mb-8">
+    <div class="flex gap-2 mb-6">
 
         @foreach(['Brand', 'Model', 'Category', 'Damage'] as $step)
 
@@ -46,7 +40,7 @@
                 <div class="h-1 w-full rounded-full bg-[#22d3ee]">
                 </div>
 
-                <span class="text-xs text-[#22d3ee] font-medium">
+                <span class="text-[10px] text-[#22d3ee] font-medium">
                     {{ $step }}
                 </span>
 
@@ -58,11 +52,11 @@
 
 
     {{-- Summary --}}
-    <div class="flex flex-wrap items-center gap-2 mb-6
-                px-4 py-3 rounded-2xl
+    <div class="flex flex-wrap items-center gap-2 mb-5
+                px-3 py-2.5 rounded-xl
                 bg-[#0f1729]
                 border border-[#1a2744]
-                text-sm">
+                text-xs">
 
         <span class="text-[#8892a4]">
             {{ $brand }} {{ $model }}
@@ -72,8 +66,8 @@
             ·
         </span>
 
-        <span class="px-2 py-1 rounded-lg
-                     text-xs font-medium
+        <span class="px-2 py-1 rounded-md
+                     text-[10px] font-medium
                      bg-green-500/10
                      text-green-400">
 
@@ -85,27 +79,27 @@
 
 
     {{-- Damage List --}}
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-3">
 
         @foreach($damages as $damage)
 
-           <a href="/damage-detail/{{ $damage['id'] }}?category={{ urlencode($category) }}"
-               class="p-5 rounded-2xl
+            <a href="/damage-detail/{{ $damage['id'] }}?category={{ urlencode($category) }}"
+               class="p-4 rounded-xl
                       bg-[#0f1729]
                       border border-[#1a2744]
                       group
-                      hover:border-[#243356]
+                      hover:border-[#22d3ee]/40
                       transition">
 
-                <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
 
-                    <div class="flex-1">
+                    <div class="flex-1 min-w-0">
 
                         {{-- Title --}}
                         <div class="flex items-center justify-between
-                                    gap-2 mb-2">
+                                    gap-2 mb-1.5">
 
-                            <h3 class="font-bold text-[#f0f4ff]">
+                            <h3 class="font-semibold text-[#f0f4ff] text-sm">
                                 {{ $damage['name'] }}
                             </h3>
 
@@ -114,7 +108,7 @@
                                          group-hover:translate-x-0.5
                                          transition-all
                                          shrink-0
-                                         text-lg">
+                                         text-sm">
 
                                 →
 
@@ -124,8 +118,8 @@
 
 
                         {{-- Description --}}
-                        <p class="text-sm text-[#8892a4]
-                                  leading-relaxed mb-4">
+                        <p class="text-xs text-[#8892a4]
+                                  leading-relaxed mb-3">
 
                             {{ $damage['description'] }}
 
@@ -133,16 +127,16 @@
 
 
                         {{-- Price + Duration --}}
-                        <div class="flex items-center justify-between">
+                        <div class="flex flex-wrap items-end justify-between gap-3">
 
                             <div>
 
-                                <p class="text-xs text-[#8892a4] mb-0.5">
+                                <p class="text-[10px] text-[#8892a4] mb-0.5">
                                     Estimated Price
                                 </p>
 
                                 <p class="font-mono font-semibold
-                                          text-[#22d3ee]">
+                                          text-sm text-[#22d3ee]">
 
                                     Rp{{ number_format($damage['price_min'], 0, ',', '.') }}
 
@@ -156,9 +150,9 @@
 
 
                             <div class="flex items-center gap-1.5
-                                        text-xs text-[#4a5568]">
+                                        text-[10px] text-[#8892a4]">
 
-                                ⏱
+                                <span>⏱</span>
 
                                 @if($damage['days'] == 1)
 
@@ -187,5 +181,4 @@
 </div>
 
 </body>
-
 </html>

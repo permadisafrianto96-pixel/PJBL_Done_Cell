@@ -26,17 +26,6 @@
             </div>
 
             <div class="flex gap-3">
-
-                <a href="/admin/master"
-                   class="px-4 py-2 rounded-xl
-                          border border-[#1a2744]
-                          text-sm text-[#8892a4]
-                          hover:text-white
-                          hover:border-[#243356]
-                          transition">
-                    ← Data Master
-                </a>
-
                 <a href="{{ route('damages.create') }}"
                    class="px-4 py-2 rounded-xl
                           bg-blue-500

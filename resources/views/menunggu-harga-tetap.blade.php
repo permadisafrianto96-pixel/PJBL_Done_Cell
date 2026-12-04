@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
+        html {
+            font-size: 16px;
+        }
+
         body {
             background: #080e1a;
             color: #f0f4ff;

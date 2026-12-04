@@ -57,11 +57,11 @@
                 href="/admin/dashboard"
                 class="text-[#8892a4] hover:text-[#f0f4ff] transition"
             >
-                ←
+                
             </a>
 
             <span class="text-sm text-[#8892a4]">
-                Admin
+                
             </span>
         </div>
 

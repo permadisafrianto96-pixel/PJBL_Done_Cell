@@ -32,7 +32,7 @@
                       hover:text-white
                       hover:border-[#243356]
                       transition">
-                ← Dashboard
+            
             </a>
 
         </div>

@@ -1,4 +1,6 @@
+
 <?php
+
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Hash;
 
@@ -7,9 +9,9 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\PhoneModelController;
 use App\Http\Controllers\Admin\DamageController;
 
-
 use App\Models\User;
 use App\Models\RepairRequest;
+
 
 // =========================
 // LANDING
@@ -43,15 +45,15 @@ Route::post('/login', function (Illuminate\Http\Request $request) {
         ])->withInput();
     }
 
-   session([
-    'user' => [
-        'id' => $user->id,
-        'name' => $user->name,
-        'email' => $user->email,
-        'phone' => $user->phone,
-        'address' => $user->address,
-    ],
-]);
+    session([
+        'user' => [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'phone' => $user->phone,
+            'address' => $user->address,
+        ],
+    ]);
 
     return redirect('/customer/home');
 
@@ -97,11 +99,15 @@ Route::post('/register', function (Illuminate\Http\Request $request) {
 
 
 // =========================
-// CUSTOMER HOME
+//  HOME
 // =========================
 
 Route::get('/customer/home', function () {
     return view('customer.home');
+});
+
+Route::get('/about', function () {
+    return view('customer.about');
 });
 
 
@@ -165,7 +171,7 @@ Route::get('/profile', function () {
 
 
 // =========================
-// ADMIN
+// ADMIN 
 // =========================
 
 Route::get('/admin/dashboard', function () {
@@ -176,11 +182,21 @@ Route::get('/admin/master', function () {
     return view('admin.master');
 });
 
+
+// =========================
+// ADMIN MASTER 
+// =========================
+
 Route::resource('/admin/phone-models', PhoneModelController::class);
 
 Route::resource('/admin/brands', BrandController::class);
 
 Route::resource('/admin/damages', DamageController::class);
+
+
+// =========================
+// REQUESTS
+// =========================
 
 Route::get('/admin/requests', function () {
 
@@ -198,6 +214,123 @@ Route::get('/admin/requests/{id}', function ($id) {
 
 });
 
+
+// =========================
+// KONFIRMASI HP
+// =========================
+
+Route::post('/admin/requests/{id}/receive', function ($id) {
+
+    $repairRequest = RepairRequest::findOrFail($id);
+
+    $repairRequest->update([
+        'status' => 'received',
+    ]);
+
+    return redirect('/admin/requests')->with(
+        'success',
+        'HP berhasil dikonfirmasi diterima.'
+    );
+
+});
+
+
+// =========================
+// ADMIN - UPDATE STATUS SERVIS
+// =========================
+
+Route::post('/admin/requests/{id}/update', function (
+    Illuminate\Http\Request $request,
+    $id
+) {
+
+    $repairRequest = RepairRequest::findOrFail($id);
+
+    // STATUS MASIH DITERIMA ATAU SEDANG DIPERBAIKI
+    if (in_array($repairRequest->status, ['received', 'in_progress'])) {
+
+        $request->validate([
+            'status' => 'required|in:received,in_progress,completed',
+            'fixed_price' => 'nullable|numeric|min:1',
+        ]);
+
+        $allowedTransitions = [
+            'received' => ['in_progress'],
+            'in_progress' => ['completed'],
+        ];
+
+        if (
+            $request->status !== $repairRequest->status &&
+            !in_array(
+                $request->status,
+                $allowedTransitions[$repairRequest->status] ?? []
+            )
+        ) {
+            return redirect('/admin/requests')->with(
+                'error',
+                'Perubahan status tidak diperbolehkan.'
+            );
+        }
+
+        // JIKA STATUS DIUBAH MENJADI SELESAI
+        if ($request->status === 'completed') {
+
+            $request->validate([
+                'fixed_price' => 'required|numeric|min:1',
+            ]);
+
+            $repairRequest->update([
+                'status' => 'completed',
+                'fixed_price' => $request->fixed_price,
+            ]);
+
+            return redirect('/admin/requests')->with(
+                'success',
+                'Status servis dan harga final berhasil disimpan.'
+            );
+        }
+
+        // JIKA BELUM SELESAI, HANYA SIMPAN STATUS
+        $repairRequest->update([
+            'status' => $request->status,
+        ]);
+
+        return redirect('/admin/requests')->with(
+            'success',
+            'Status servis berhasil diperbarui.'
+        );
+    }
+
+    // JIKA STATUS SUDAH SELESAI, ADMIN BISA MENYIMPAN HARGA
+    if ($repairRequest->status === 'completed') {
+
+        $request->validate([
+            'fixed_price' => 'required|numeric|min:1',
+        ]);
+
+        $repairRequest->update([
+            'fixed_price' => $request->fixed_price,
+        ]);
+
+        return redirect('/admin/requests')->with(
+            'success',
+            'Harga final berhasil diperbarui.'
+        );
+    }
+
+    return redirect('/admin/requests')->with(
+        'error',
+        'Status request belum memungkinkan untuk diperbarui.'
+    );
+
+});
+
+
+
+// =========================
+// PENENTUAN HARGA
+// =========================
+
 Route::get('/admin/requests/{id}/price', function ($id) {
 
     $repairRequest = RepairRequest::findOrFail($id);
@@ -213,28 +346,44 @@ Route::post('/admin/requests/{id}/price', function (
 
     $repairRequest = RepairRequest::findOrFail($id);
 
+    if ($repairRequest->status !== 'completed') {
+        return redirect('/admin/requests')->with(
+            'error',
+            'Harga final hanya dapat ditentukan setelah servis selesai.'
+        );
+    }
+
     $request->validate([
-        'fixed_price' => 'required|numeric|min:0',
+        'fixed_price' => 'required|numeric|min:1',
     ]);
 
     $repairRequest->update([
         'fixed_price' => $request->fixed_price,
-        'status' => 'waiting_payment',
     ]);
 
     return redirect('/admin/requests')->with(
         'success',
-        'Harga tetap berhasil disimpan.'
+        'Harga final berhasil disimpan.'
     );
 
 });
+
+// =========================
+// ADMIN OTHER PAGES
+// =========================
 
 Route::get('/admin/profile', function () {
     return view('admin.profile');
 });
 
 Route::get('/admin/payments', function () {
-    return view('admin.payments');
+
+    $payments = RepairRequest::whereNotNull('proof_file')
+        ->latest()
+        ->get();
+
+    return view('admin.payments', compact('payments'));
+
 });
 
 Route::get('/admin/notifications', function () {
@@ -244,8 +393,6 @@ Route::get('/admin/notifications', function () {
 Route::get('/admin/history', function () {
     return view('admin.history');
 });
-
-Route::resource('/admin/brands', BrandController::class);
 
 
 // =========================
@@ -267,3 +414,21 @@ Route::get('/language/{locale}', function ($locale) {
 })->name('language');
 
 
+// =========================
+// TRACKING
+// =========================
+
+Route::get('/tracking', function () {
+
+    $requestId = request('request_id');
+
+    if (!$requestId) {
+        abort(404);
+    }
+
+    $repairRequest = RepairRequest::where('request_id', $requestId)
+        ->firstOrFail();
+
+    return view('tracking.show', compact('repairRequest'));
+
+});
